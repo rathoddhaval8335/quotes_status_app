@@ -90,24 +90,30 @@ class FirebaseService {
     }
   }
 
-  // Stream of categories
+  // Stream of categories - ✅ ERROR FIXED
   Stream<List<Category>> getCategories() {
     return _db.collection('categories').snapshots().map(
           (snapshot) => snapshot.docs
-          .map((doc) => Category.fromMap(doc.data() as Map<String, dynamic>))
+          .map((doc) => Category.fromMap(
+          doc.data() as Map<String, dynamic>,
+          doc.id)) // ✅ Added doc.id as second parameter
           .toList(),
     );
   }
 
-  // Stream of quotes by category
+  // Stream of quotes by category - ✅ ERROR FIXED
   Stream<List<Quotes>> getQuotesByCategory(String category) {
     return _db
         .collection('quotes')
         .where('category', isEqualTo: category)
+        .orderBy('timestamp', descending: true) // ✅ Added ordering
         .snapshots()
-        .map((snapshot) => snapshot.docs
-        .map((doc) => Quotes.fromMap(doc.data(), doc.id))
-        .toList()
+        .map(
+          (snapshot) => snapshot.docs
+          .map((doc) => Quotes.fromMap(
+          doc.data() as Map<String, dynamic>,
+          doc.id)) // ✅ Added doc.id as second parameter
+          .toList(),
     );
   }
 
@@ -123,8 +129,17 @@ class FirebaseService {
     await _db.collection('quotes').doc(quoteId).delete();
   }
 
-  // Add a new quote
-  Future<void> addQuote(Quotes quote) async {
-    await _db.collection('quotes').doc(quote.id).set(quote.toMap());
+
+  // Get quote by ID (optional - for delete confirmation)
+  Future<Quotes?> getQuoteById(String quoteId) async {
+    try {
+      final doc = await _db.collection('quotes').doc(quoteId).get();
+      if (doc.exists) {
+        return Quotes.fromMap(doc.data() as Map<String, dynamic>, doc.id);
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
   }
 }
