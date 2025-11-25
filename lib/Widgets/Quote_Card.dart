@@ -111,11 +111,22 @@ class _QuoteCardState extends State<QuoteCard> {
     }
   }
 
+  // void _likeQuote(BuildContext context) {
+  //   final firebaseService = Provider.of<FirebaseService>(context, listen: false);
+  //   firebaseService.toggleLike(
+  //     widget.quote.id,
+  //     widget.quote.likes,
+  //     widget.quote.liked,
+  //   );
+  // }
+
+
 
   void _likeQuote(BuildContext context) {
     final firebaseService = Provider.of<FirebaseService>(context, listen: false);
     firebaseService.likeQuote(widget.quote.id, widget.quote.likes);
   }
+
 
   @override
   Widget build(BuildContext context) {
