@@ -42,7 +42,7 @@ dependencies:
   image_gallery_saver_plus: any
   path_provider: ^2.1.5
   share_plus: ^7.1.0
-  http: ^1.1.0
+  http: ^0.13.1
   permission_handler: ^11.0.1
   cached_network_image: ^3.3.0
   google_fonts: ^4.0.4

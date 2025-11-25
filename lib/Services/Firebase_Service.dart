@@ -103,19 +103,14 @@ class FirebaseService {
 
   // Stream of quotes by category - ✅ ERROR FIXED
   Stream<List<Quotes>> getQuotesByCategory(String category) {
-    return _db
+    return FirebaseFirestore.instance
         .collection('quotes')
         .where('category', isEqualTo: category)
-        .orderBy('timestamp', descending: true) // ✅ Added ordering
         .snapshots()
-        .map(
-          (snapshot) => snapshot.docs
-          .map((doc) => Quotes.fromMap(
-          doc.data() as Map<String, dynamic>,
-          doc.id)) // ✅ Added doc.id as second parameter
-          .toList(),
-    );
+        .map((snapshot) =>
+        snapshot.docs.map((doc) => Quotes.fromMap(doc.data(), doc.id)).toList());
   }
+
 
   // Like a quote
   Future<void> likeQuote(String quoteId, int currentLikes) async {
